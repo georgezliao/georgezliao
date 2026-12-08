@@ -49,7 +49,7 @@ I am bad at tetris, so I am training a robot to do it for me. Can an agent learn
 ## Other stuff
 
 - [SkyPrint](https://www.skyprint.photo/) ([code](https://github.com/georgezliao/SkyPrint2)): shows the climate impact of a flight, including contrails, using contrail modeling and flight data APIs.
-- [CSCI 2470 work](https://github.com/georgezliao/CSCI2470-Work) and [Deep-ML](https://github.com/georgezliao/deep-ml): my deep learning coursework, plus Deep-ML practice problems I solved by hand.
+- [CSCI 2470 work](https://github.com/georgezliao/CSCI2470-Work): my deep learning coursework.
 - [AMDUG website](https://github.com/georgezliao/amdug-website): the site for Brown's Applied Math undergrad group.
 
 ## Tech Stack
