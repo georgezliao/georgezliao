@@ -10,7 +10,6 @@
 
 Hey! My name is George and I’m a student at Brown (from NZ). I’m into ML systems, cloud, storage etc. and basically trying to figure out where the time/memory goes. Last summer I did GSoC (ML4SCI) and worked on some of the data systems for the LZ dark matter experiment here at Brown.
 
-All of these have really started out as something that I wanted to know, hence why I’ve written them up below.
 ---
 
 ## Systems and performance
