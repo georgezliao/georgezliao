@@ -8,45 +8,44 @@
 
 # George Liao
 
-Hi! I'm George, a student at Brown from New Zealand. I'm mostly into ML systems, cloud, and storage, and basically figuring out where the time and memory actually go. Last summer I did Google Summer of Code with ML4SCI and worked on data systems for the LZ dark matter experiment at Brown.
+Hey! My name is George and I’m a student at Brown (from NZ). I’m into ML systems, cloud, storage etc. and basically trying to figure out where the time/memory goes. Last summer I did GSoC (ML4SCI) and worked on some of the data systems for the LZ dark matter experiment here at Brown.
 
-Most of these started as a question I wanted answered, so that's how I've written them up below.
-
+All of these have really started out as something that I wanted to know, hence why I’ve written them up below.
 ---
 
 ## Systems and performance
 
-### [Extent-map defrag in a log-structured disk](https://github.com/georgezliao/small-LSVD-experiment)
-In a log-structured virtual disk, every small overwrite splits the map that says where each block lives, so I wanted to see how bad that gets and what defrag actually buys back. I built a simulator that sweeps fragmentation and measures map memory and how many requests a read turns into. A 1 MiB read goes from about 1 request to about 255 when the volume is fully fragmented, and striping and queue depth hide most of that latency but not the extra requests.
-
 ### [TraceLens: per-process syscall and CPU-wait latency with eBPF](https://github.com/georgezliao/eBPF-Agent)
-I wanted to know what a process is actually waiting on when it gets slow. TraceLens keeps per-process latency histograms in the kernel and can tell a slow service, packet loss, and a busy disk apart. In the demo, only the busy disk moves the store's fsync p99, from 4.2 ms to 33.6 ms.
+I wanted to know what the process was really waiting on when it got slow. TraceLens gives per process latency histograms in the kernel and could tell the difference between a slow service, packet loss and a busy disk. In the demo the only thing that moved the stores fsync p99 (from 4.2ms to 33.6ms) was the busy disk.
 
 ### [Java limit order book and tail-latency harness](https://github.com/georgezliao/Java-Trading-Engine)
-I wanted to learn what drives tail latency in a trading system, so each variant changes one thing on the hot path (allocation, book structure, thread handoff, wait strategy) and has to produce the same output hash as the baseline. Some variants get down to sub-microsecond p99, and the findings doc covers the changes that didn't help too.
+For learning about what causes tail latency in a trading system I had each variant change something on the “hot” path (allocation, book structure, thread hand-off, wait strategy etc) but all had to give the same result (output hash). Some got down to sub-microseconds for p99. The findings document talks about those things which did not make any difference.
 
 ### [Fused CUDA kernels for higher-order autodiff](https://github.com/georgezliao/Expanded-GPU-Optimization)
-My PINN work made me curious whether second derivatives had to be so expensive. So I wrote a fused CUDA kernel for the Laplacian of a fixed tanh MLP. At 16K points the residual takes 0.131 ms vs 2.109 ms with eager autograd, but it only works for that one architecture.
+Some variants get down to sub-microsecond p99. The findings doc does cover the things that don’t seem to help.
+
+The PINN stuff made me wonder if the second derivatives really had to be so expensive. I wrote a ‘fused’ CUDA kernel for the Laplacian of a fixed tanh MLP. This is 0.131ms vs 2.109ms with eager autograd at 16k points – but only works for that particular arch.
+
+### [Extent-map defrag in a log-structured disk](https://github.com/georgezliao/small-LSVD-experiment)
+In a log structured virtual disk every small overwrite causes the map saying where each block lives to be split up – I wanted to see how bad this got & what defrag actually bought back. So I wrote a simulator which sweeps through fragmentation and looks at the map memory and how many requests a read becomes. A 1MiB read goes from ~1 to ~255 when the volume is fully fragmented. Striping/queue depth hides most of the latency but not the requests.
 
 ## ML and scientific computing
 
 ### [SPINN: ion-trap electrode optimization (GSoC 2026)](https://github.com/ML4SCI/SPINN)
-I tried to get a PINN to redesign the electrodes of a Paul trap. The first optimizer kept finding ways to improve its own score without improving the physics, so a lot of the summer went into figuring out what a trustworthy check looks like. The final shape cut field nonlinearity by 16.2x vs an optimized circular reference.
+We are trying to harness the power of PINNs to re-design the electrodes on a Paul Trap. The end result was a factor 16.2 reduction in the field non-linearity compared to an optimised circular reference.
 
 ### [Gravitational lensing PINNs](https://github.com/georgezliao/Gravitational-Lensing-PINNs)
 Do physics-informed losses help reconstruct a lens's mass from noisy data? In my setup, mostly not. A plain Laplacian regularizer beat both the PINN and the baseline across most of the noise sweep, and the write-up goes into why.
 
 ### [Transform-based PINN for a fractional Burgers equation](https://github.com/georgezliao/Fractional-Burgers-Equation-PINN)
-Instead of training on the nonlinear fractional equation directly, the PINN learns the linear heat equation and a Cole-Hopf transform turns it back into the Burgers solution. One catch: 1.2% error in the heat solution becomes 8.5 to 13% after the transform.
+The PINN trains on the linear heat equation and then a Cole-Hopf transformation is done to get the Burgers solution. There is one drawback – an error of 1.2% in the heat equation results in an error of 8.5 to 13% in the Burgers equation.
 
 ### [HerdLab: LLM-style alpha crowding](https://github.com/georgezliao/llm-trading-crowding)
-More people are using similar models for quant research, so I wanted to see whether an outsider could spot crowding from public data alone. HerdLab simulates competing trading agents and tests whether an observer can predict synchronized selling from prices and volume. It's an uncalibrated synthetic sim, so it says nothing about real markets.
+With more people using this kind of model for quant research I wanted to know if an outsider could see crowding just from looking at the numbers. HerdLab has traders compete against each other and see if someone watching the price/volume can tell when there is going to be a sell-off. This is an un-calibrated synthetic simulation so doesn’t say anything about real markets.
 
 ### [RL Robot Tetris](https://github.com/georgezliao/rl-robot-tetris)
-I'm bad at Tetris so I'm training a robot to do it for me. The real question is whether an agent learning from rendered pixels can keep up with one that gets engineered board features. Still in progress, and the architecture doc says which parts are placeholders.
+I am bad at tetris, so I am training a robot to do it for me. Can an agent learn from rendered pixels as well as one that has the actual board information fed into it? This is still a work in progress but the architecture doc states what parts are placeholder.
 
-### [Chicken Coop seeding (CSCI 2470)](https://github.com/georgezliao/chicken-coop/tree/add-seed-option)
-For a class adaptation of a dominance-hierarchy RL paper, I needed reproducible runs, so I added a `--seed` option. It turned out episode pairings were still drawing from the OS, so two runs with the same seed differed from generation 0 until I fixed that.
 
 ## Other stuff
 
