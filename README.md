@@ -25,9 +25,6 @@ Some variants get down to sub-microsecond p99. The findings doc does cover the t
 
 The PINN stuff made me wonder if the second derivatives really had to be so expensive. I wrote a ‘fused’ CUDA kernel for the Laplacian of a fixed tanh MLP. This is 0.131ms vs 2.109ms with eager autograd at 16k points – but only works for that particular arch.
 
-### [Extent-map defrag in a log-structured disk](https://github.com/georgezliao/small-LSVD-experiment)
-In a log structured virtual disk every small overwrite causes the map saying where each block lives to be split up – I wanted to see how bad this got & what defrag actually bought back. So I wrote a simulator which sweeps through fragmentation and looks at the map memory and how many requests a read becomes. A 1MiB read goes from ~1 to ~255 when the volume is fully fragmented. Striping/queue depth hides most of the latency but not the requests.
-
 ## ML and scientific computing
 
 ### [SPINN: ion-trap electrode optimization (GSoC 2026)](https://github.com/ML4SCI/SPINN)
